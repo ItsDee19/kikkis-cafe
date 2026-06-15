@@ -258,3 +258,24 @@
   }
 }
 
+/* ---- Marquee (auto-scrolling rows; pause on hover) ---- */
+@keyframes km-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.km-marquee-track {
+  animation: km-marquee var(--km-marquee-duration, 40s) linear infinite;
+}
+.km-marquee:hover .km-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .km-marquee-track {
+    animation: none;
+  }
+}
+

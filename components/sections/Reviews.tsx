@@ -1,4 +1,5 @@
 import StarRating from "@/components/ui/StarRating";
+import CountUp from "@/components/ui/CountUp";
 import ReviewsCarousel from "./ReviewsCarousel";
 import { getPlaceDetails } from "@/lib/places";
 import { SITE } from "@/lib/site";
@@ -24,11 +25,15 @@ export default async function Reviews() {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="font-display text-4xl text-gold">{data.rating}</span>
+            <CountUp
+              to={data.rating}
+              decimals={1}
+              className="font-display text-4xl text-gold"
+            />
             <div>
               <StarRating rating={data.rating} size={18} />
               <p className="mt-1 font-body text-sm text-mist">
-                {data.user_ratings_total.toLocaleString("en-IN")} Google reviews
+                <CountUp to={data.user_ratings_total} /> Google reviews
               </p>
             </div>
           </div>

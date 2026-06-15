@@ -73,7 +73,7 @@ Drop real values in and the placeholders disappear:
 - [ ] Confirm exact **hours** (listed 12pm–11pm)
 - [ ] **Order URLs** — Zomato / Swiggy / magicpin (`lib/site.ts`)
 - [ ] Instagram **embed tool** (Curator.io / Elfsight / native) for the live feed
-- [ ] `og:image` — food hero shot for social sharing (`app/layout.tsx`)
+- [x] `og:image` + favicon — branded cards are auto-generated (`app/opengraph-image.tsx`, `app/icon.tsx`); optionally swap in a food photo
 - [ ] Verify **phone** (+91 77122 28425) and whether a **second outlet** exists
 - [ ] Set the **production domain** in `app/layout.tsx`, `app/robots.ts`, `app/sitemap.ts`
 - [ ] Optional: a custom `.glb` cold-coffee glass model
