@@ -6,7 +6,7 @@ import "./globals.css";
 // Display / hero — warm, bookish. Italic used heavily for headlines.
 const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400"],
   style: ["normal", "italic"],
   variable: "--font-playfair",
   display: "swap",
@@ -15,15 +15,15 @@ const playfair = Playfair_Display({
 // Body / UI — clean, unpretentious.
 const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: ["400", "500"],
   variable: "--font-dmsans",
   display: "swap",
 });
 
-// Accent / price — elegant, thin.
+// Accent / price — elegant.
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: ["400", "500"],
   style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
@@ -56,8 +56,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1a1208",
-  colorScheme: "dark",
+  themeColor: "#f6ecda",
+  colorScheme: "light",
 };
 
 // LocalBusiness structured data (Section 9 of the brief).

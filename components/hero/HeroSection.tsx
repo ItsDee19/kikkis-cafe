@@ -60,8 +60,8 @@ export default function HeroSection() {
   if (useFallback || webgl === null) return <StaticHeroFallback />;
 
   return (
-    <div ref={wrapperRef} className="relative h-[300vh] w-full">
-      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden bg-depth">
+    <div ref={wrapperRef} className="relative h-[160vh] w-full">
+      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_38%,#f9ecd2,#e7cda1_70%,#d6b787)]">
         <Hero3D isMobile={isMobile} active={inView} />
         <HeroOverlay />
       </div>

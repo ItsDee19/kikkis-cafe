@@ -1,31 +1,35 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Kikki's Cafe — "Warm Dim Bookshelf" Design Tokens
-   Every surface belongs in a warm, dim, wood-panelled room.
+   Kikki's Cafe — "Warm & Bright Café" Design Tokens
+   Sunlit, airy, cream-and-caramel. Token NAMES are kept stable
+   (bg = surfaces, cream/mist = text) so components don't change;
+   only the values flip to a light, welcoming palette.
    ============================================================ */
 
 @theme {
-  /* Backgrounds */
-  --color-void: #0f0a05; /* deepest background — near black-brown */
-  --color-depth: #1a1208; /* hero canvas background */
-  --color-charcoal: #221a0f; /* section backgrounds (dark) */
-  --color-surface: #2e2215; /* card backgrounds, panels */
-  --color-wood: #3d2b1a; /* borders, dividers, shelf-line accents */
+  /* Surfaces — warm light (void = base/lightest, surface = cards) */
+  --color-void: #fbf5ea; /* page base — warm ivory */
+  --color-depth: #f6ecda; /* hero backdrop base */
+  --color-charcoal: #f1e6d1; /* alternating section background */
+  --color-surface: #fffbf3; /* card backgrounds, panels — warm white */
+  --color-wood: #e4d4b8; /* borders, dividers, shelf-line accents */
 
-  /* Warm accent — amber / caramel / coffee */
-  --color-caramel: #c4722a; /* primary accent: CTA buttons, highlights */
-  --color-amber: #e8943a; /* hover states, active filters */
-  --color-gold: #f2b84b; /* star ratings, tagline accent word */
-  --color-cream: #f5e6c8; /* primary text on dark backgrounds */
-  --color-mist: #c9b99a; /* secondary text, labels */
+  /* Warm accent — caramel / amber / gold (tuned for light contrast) */
+  --color-caramel: #b05e1c; /* primary accent: CTAs, eyebrows */
+  --color-amber: #ce7a1b; /* hover / active states */
+  --color-gold: #be861c; /* ratings, accent words, prices */
+
+  /* Text — warm dark on light surfaces */
+  --color-cream: #2b1e10; /* primary text — deep espresso */
+  --color-mist: #5e4a33; /* secondary text, labels — warm brown */
 
   /* Functional */
-  --color-veg: #4a7c3f; /* pure-veg badge */
+  --color-veg: #3e7a33; /* pure-veg badge / strip */
 
-  /* Liquid fill (also read by the 3D hero) */
-  --color-coffee-light: #c69b6d; /* bottom of fill (milky) */
-  --color-coffee-rich: #5c3317; /* top of fill (strong coffee) */
+  /* Liquid fill (read by the 3D hero) */
+  --color-coffee-light: #c69b6d; /* bottom of fill — milky */
+  --color-coffee-rich: #5c3317; /* top of fill — strong coffee */
 }
 
 /* Fonts come from next/font (set on <html> as CSS variables). */
@@ -36,10 +40,10 @@
 }
 
 :root {
-  --color-steam: rgba(245, 230, 200, 0.06);
+  --color-steam: rgba(92, 51, 23, 0.05);
   --ease-cafe: cubic-bezier(0.25, 0.1, 0.25, 1);
-  --shadow-amber: 0 0 20px rgba(196, 114, 42, 0.08);
-  --shadow-amber-lift: 0 14px 34px rgba(196, 114, 42, 0.18);
+  --shadow-amber: 0 10px 30px rgba(90, 51, 23, 0.1);
+  --shadow-amber-lift: 0 18px 44px rgba(90, 51, 23, 0.18);
 }
 
 @layer base {
@@ -110,7 +114,7 @@
 }
 
 @layer components {
-  /* Subtle film grain so surfaces never look flat/digital.
+  /* Subtle paper grain so surfaces never look flat/digital.
      Procedural SVG turbulence — no binary asset needed. */
   .grain-overlay::before {
     content: "";
@@ -118,12 +122,12 @@
     inset: 0;
     z-index: 60;
     pointer-events: none;
-    opacity: 0.045;
-    mix-blend-mode: overlay;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  /* Buttons — warm caramel→amber gradient; charcoal on hover. */
+  /* Buttons — warm caramel→amber gradient; brightens on hover. */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -136,7 +140,7 @@
     padding: 0.85rem 1.7rem;
     border-radius: 9999px;
     cursor: pointer;
-    transition: all 0.4s var(--ease-cafe);
+    transition: all 0.35s var(--ease-cafe);
     border: 1px solid transparent;
     text-align: center;
   }
@@ -146,15 +150,15 @@
       var(--color-caramel),
       var(--color-amber)
     );
-    color: var(--color-void);
+    color: #fff8ec;
     box-shadow: var(--shadow-amber);
   }
   .btn-primary:hover {
     background-image: none;
-    background-color: var(--color-charcoal);
-    color: var(--color-amber);
-    border-color: var(--color-caramel);
+    background-color: var(--color-amber);
+    color: #fff8ec;
     box-shadow: var(--shadow-amber-lift);
+    transform: translateY(-1px);
   }
   .btn-secondary {
     background-color: transparent;
@@ -207,7 +211,7 @@
 .km-loader .km-draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: km-draw-in 1.1s var(--ease-cafe) forwards;
+  animation: km-draw-in 1s var(--ease-cafe) forwards;
 }
 .km-loader .km-steam path {
   transform-origin: center;
@@ -225,3 +229,32 @@
     stroke-dashoffset: 0;
   }
 }
+
+/* ---- Animated gold shimmer for large accent words ---- */
+@keyframes km-shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+.text-shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--color-caramel),
+    var(--color-gold),
+    var(--color-amber),
+    var(--color-gold),
+    var(--color-caramel)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: km-shimmer 4.5s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .text-shimmer {
+    animation: none;
+  }
+}
+

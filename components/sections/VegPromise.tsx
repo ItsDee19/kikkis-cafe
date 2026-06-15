@@ -18,7 +18,7 @@ export default function VegPromise() {
     >
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-center gap-5 md:flex-row md:gap-8">
         <motion.p
-          className="font-display text-2xl italic text-cream md:text-4xl"
+          className="font-display text-2xl italic text-void md:text-4xl"
           initial={{ opacity: 0, ...fromLeft }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-60px" }}
@@ -38,7 +38,7 @@ export default function VegPromise() {
         </motion.div>
 
         <motion.p
-          className="font-display text-2xl italic text-cream md:text-4xl"
+          className="font-display text-2xl italic text-void md:text-4xl"
           initial={{ opacity: 0, ...fromRight }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-60px" }}
