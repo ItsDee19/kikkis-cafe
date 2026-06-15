@@ -5,12 +5,12 @@ import { SITE } from "@/lib/site";
 function MapPlaceholder() {
   // Styled dark stand-in until NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY is set.
   return (
-    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,#2e2215,#0f0a05)]">
+    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,#f7edda,#e7d6b6)]">
       <div
-        className="absolute inset-0 opacity-30"
+        className="absolute inset-0"
         style={{
           backgroundImage:
-            "linear-gradient(var(--color-wood) 1px, transparent 1px), linear-gradient(90deg, var(--color-wood) 1px, transparent 1px)",
+            "linear-gradient(rgba(94,74,51,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(94,74,51,0.16) 1px, transparent 1px)",
           backgroundSize: "44px 44px",
         }}
         aria-hidden

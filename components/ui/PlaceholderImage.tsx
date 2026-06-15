@@ -10,12 +10,12 @@ import CoffeeCupMotif from "./CoffeeCupMotif";
  * TODO: replace placeholders with actual Kikki's licensed photos.
  */
 const GRADIENTS = [
-  "linear-gradient(135deg, #3d2b1a, #1a1208)",
-  "linear-gradient(135deg, #4a3420, #221a0f)",
-  "linear-gradient(150deg, #5c3317, #2e2215)",
-  "linear-gradient(160deg, #6b4a23, #221a0f)",
-  "linear-gradient(135deg, #2e2215, #3d2b1a)",
-  "linear-gradient(150deg, #7a4a1e, #1a1208)",
+  "linear-gradient(135deg, #f3e3c8, #e7d2ae)",
+  "linear-gradient(135deg, #f0e0c0, #e2cfa8)",
+  "linear-gradient(150deg, #ecdcbb, #f5ead4)",
+  "linear-gradient(160deg, #f2e2c4, #e9d3a8)",
+  "linear-gradient(135deg, #efe0c2, #e0cb9f)",
+  "linear-gradient(150deg, #f4e6cb, #e6d0a6)",
 ];
 
 function pickGradient(seed: string): string {

@@ -27,7 +27,7 @@ export default function Hero3D({
       frameloop={active ? "always" : "never"}
       dpr={[1, 2]}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-      camera={{ position: [0, 0.55, 7.6], fov: 32 }}
+      camera={{ position: [0, 0.55, isMobile ? 9 : 7.6], fov: 32 }}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping;
       }}

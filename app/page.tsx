@@ -4,7 +4,6 @@ import HeroSection from "@/components/hero/HeroSection";
 import BrandStory from "@/components/sections/BrandStory";
 import VegPromise from "@/components/sections/VegPromise";
 import SignatureDishes from "@/components/sections/SignatureDishes";
-import MenuExplorer from "@/components/sections/MenuExplorer";
 import VibeGallery from "@/components/sections/VibeGallery";
 import Reviews from "@/components/sections/Reviews";
 import FindUs from "@/components/sections/FindUs";
@@ -22,7 +21,6 @@ export default function Home() {
         <BrandStory />
         <VegPromise />
         <SignatureDishes />
-        <MenuExplorer />
         <VibeGallery />
         <Reviews />
         <FindUs />

@@ -53,7 +53,7 @@ export default function Nav() {
             <li key={l.href}>
               <Link
                 href={l.href}
-                className="font-body text-sm text-mist transition-colors hover:text-amber"
+                className="relative font-body text-sm text-mist transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-amber after:transition-all after:duration-300 hover:text-amber hover:after:w-full"
               >
                 {l.label}
               </Link>

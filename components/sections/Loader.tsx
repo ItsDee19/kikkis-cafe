@@ -20,7 +20,7 @@ export default function Loader() {
     const t = setTimeout(() => {
       sessionStorage.setItem("kikkis_loaded", "1");
       setShow(false);
-    }, 1700);
+    }, 1100);
     return () => clearTimeout(t);
   }, []);
 
