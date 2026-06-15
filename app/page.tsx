@@ -5,6 +5,7 @@ import BrandStory from "@/components/sections/BrandStory";
 import VegPromise from "@/components/sections/VegPromise";
 import SignatureDishes from "@/components/sections/SignatureDishes";
 import VibeGallery from "@/components/sections/VibeGallery";
+import KeywordMarquee from "@/components/sections/KeywordMarquee";
 import Reviews from "@/components/sections/Reviews";
 import FindUs from "@/components/sections/FindUs";
 import OrderOnline from "@/components/sections/OrderOnline";
@@ -22,6 +23,7 @@ export default function Home() {
         <VegPromise />
         <SignatureDishes />
         <VibeGallery />
+        <KeywordMarquee />
         <Reviews />
         <FindUs />
         <OrderOnline />

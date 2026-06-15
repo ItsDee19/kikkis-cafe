@@ -4,17 +4,58 @@ import Footer from "@/components/sections/Footer";
 import MenuFull from "@/components/sections/MenuFull";
 import VegBadge from "@/components/ui/VegBadge";
 import { SITE } from "@/lib/site";
+import { MENU, CUISINES } from "@/lib/menu-data";
 
 export const metadata: Metadata = {
   title:
     "Menu | Kikki's Cafe Raipur — Pure Veg Chinese, Continental, Italian & South Indian",
   description:
     "The full Kikki's Cafe menu: 100% pure-vegetarian Chinese, Continental, Italian, South Indian, and shakes & bites. GE Road, near Vivekananda Ashram, Raipur.",
+  alternates: { canonical: "/menu" },
+  openGraph: {
+    title: "Menu | Kikki's Cafe Raipur",
+    description:
+      "100% pure-vegetarian Chinese, Continental, Italian, South Indian & shakes — about ₹450 for two.",
+    url: "/menu",
+    type: "website",
+    siteName: "Kikki's Cafe",
+  },
+};
+
+const priceValue = (p?: string) => (p ? p.replace(/[^0-9.]/g, "") : undefined);
+
+// Menu structured data — strong restaurant SEO signal.
+const menuJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Menu",
+  name: "Kikki's Cafe Menu",
+  hasMenuSection: CUISINES.map((cuisine) => ({
+    "@type": "MenuSection",
+    name: cuisine,
+    hasMenuItem: MENU.filter((d) => d.cuisine === cuisine).map((d) => ({
+      "@type": "MenuItem",
+      name: d.name,
+      ...(d.note ? { description: d.note } : {}),
+      ...(priceValue(d.price)
+        ? {
+            offers: {
+              "@type": "Offer",
+              price: priceValue(d.price),
+              priceCurrency: "INR",
+            },
+          }
+        : {}),
+    })),
+  })),
 };
 
 export default function MenuPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(menuJsonLd) }}
+      />
       <Nav />
       <main className="min-h-screen bg-void px-6 pb-24 pt-32">
         <div className="mx-auto max-w-6xl">
